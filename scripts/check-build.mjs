@@ -107,7 +107,9 @@ for (const [path, page] of [['index.html', home], ['about/index.html', about]]) 
   assert(querySelector(page, `a.writing-link[href="${sitePath('/research/')}"]`), `${path}: link to writing`);
 }
 assert(querySelector(home, `.about-links a[href="${sitePath('/about/')}"]`), 'Homepage links to the full bio');
-assert.deepEqual(querySelectorAll(about, '.contact-links a').map(({ attributes }) => attributes.href), [`mailto:${site.email}`, site.linkedin]);
+const contactLinks = querySelectorAll(about, '.contact-links a')
+  .map(({ attributes }) => attributes.href.replaceAll('&amp;', '&'));
+assert.deepEqual(contactLinks, [`mailto:${site.email}`, site.linkedin, site.googleScholar]);
 
 const feed = await readFile(resolve(output, 'rss.xml'), 'utf8');
 const sitemap = await readFile(resolve(output, 'sitemap-0.xml'), 'utf8');

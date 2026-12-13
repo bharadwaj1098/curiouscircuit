@@ -14,6 +14,7 @@ export const site = {
   image: sitePath('/og.png'),
   email: 'bharadwaj.reddy98@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bharadwaj1098/',
+  googleScholar: 'https://scholar.google.com/citations?user=gYmyIKYAAAAJ&hl=en',
 } as const;
 
 /** One navigation registry for the desktop rail, mobile bar, and footer. */
