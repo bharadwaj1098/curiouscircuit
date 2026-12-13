@@ -1,0 +1,11 @@
+---
+import { kindStyles, type PostKind } from '../lib/kinds';
+interface Props { kind: PostKind }
+const { kind } = Astro.props;
+const { label, background, color } = kindStyles[kind];
+---
+<span
+  class="kind-pill"
+  data-kind={kind}
+  style={`--kind-bg:${background};--kind-ink:${color}`}
+>{label}</span>

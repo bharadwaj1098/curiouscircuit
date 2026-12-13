@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>Curious Circuit</title>
+  <rect width="1200" height="630" fill="#f5f3ee"/>
+  <text x="72" y="278" fill="#242320" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="154" letter-spacing="-11">curious<tspan fill="#716d66">circuit</tspan></text>
+  <rect x="853" y="253" width="25" height="25" fill="#b04420"/>
+  <text x="77" y="340" fill="#69665f" font-family="Inter,Arial,Helvetica,sans-serif" font-size="24">Explore the curious mind.</text>
+  <path d="M72 448h1056" stroke="#d8d4cb" stroke-dasharray="3 5"/>
+  <text x="72" y="573" fill="#69665f" font-family="monospace" font-size="13">BY SAI ARRABELLY</text>
+  <text x="1128" y="573" fill="#69665f" font-family="monospace" font-size="13" text-anchor="end">CURIOUSCIRCUIT.TECH</text>
+</svg>

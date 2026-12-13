@@ -1,0 +1,71 @@
+---
+import { site, sitePath } from '../site';
+
+interface Props {
+  brief?: boolean;
+}
+
+const { brief = false } = Astro.props;
+---
+<div class="about-copy">
+  {brief ? (
+    <p class="intro-copy">I work on distributed systems at Cisco and love reinforcement learning. I’m curious how much intelligence a model can develop by interacting with the world.</p>
+  ) : (
+    <>
+      <p class="intro-copy">I love reinforcement learning. The question I keep coming back to is how much intelligence a model can develop just by interacting with the world and learning from its mistakes. It takes an action, sees what happens, and gets another chance to make a better decision. How far can that go?</p>
+      <p class="intro-copy">I worked on robotics and reinforcement learning in grad school, so I tend to picture this with a robot. Say it tries to pick something up and drops it. Changing its grip might help, but the mistake could have happened earlier, when it chose where to reach. I’m fascinated by how an agent can use the outcome to figure out which decision to change, and what it discovers when it tries something different.</p>
+      <p class="intro-copy">At Cisco, I build and operate distributed systems. I spend a lot of time tracing failures across services. One service can behave exactly as designed and still cause a problem elsewhere. I like following the sequence of events until I can explain how that happened.</p>
+      <p class="intro-copy">Lately, I’ve been training small language models and running experiments to see which architecture and training choices make a measurable difference. I like getting a result that makes me go back and check an assumption. Sometimes that means looking at the evaluation again. Sometimes I need to rerun the experiment and change one thing at a time.</p>
+      <p class="intro-copy">I started Curious Circuit because I wanted somewhere to write while I’m still figuring things out. Sometimes that’s a longer write-up about an experiment. Sometimes it’s a short note about something I read, an idea I want to try, or a question I’m still thinking through. I’d like to come back later and see how my thinking changed.</p>
+    </>
+  )}
+</div>
+
+<div class="about-links">
+  <a class="text-link writing-link" href={sitePath('/research/')}>Read my writing <span aria-hidden="true">↗</span></a>
+  {brief && <a class="text-link" href={sitePath('/about/')}>More about me</a>}
+</div>
+
+{!brief && (
+  <ul class="contact-links" aria-label="Contact" role="list">
+    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><a href={site.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+  </ul>
+)}
+
+<style>
+  .about-copy {
+    max-width: 62ch;
+  }
+  .about-copy p + p {
+    margin-top: 14px;
+  }
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin-top: 12px;
+  }
+  .about-links a {
+    font-size: 14px;
+    text-decoration: underline;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 24px;
+    margin: 17px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .contact-links a {
+    overflow-wrap: anywhere;
+  }
+  .contact-links span {
+    display: inline-block;
+    margin-left: 3px;
+    color: var(--accent);
+  }
+</style>

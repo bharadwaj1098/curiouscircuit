@@ -1,0 +1,10 @@
+---
+import { navigation, site } from '../site';
+const year = new Date().getUTCFullYear();
+---
+<footer class="site-footer">
+  <nav aria-label="Footer navigation">
+    {navigation.map((link) => <a href={link.href}>{link.label}</a>)}
+  </nav>
+  <p class="footer-bottom mono">© {year} {site.name}</p>
+</footer>

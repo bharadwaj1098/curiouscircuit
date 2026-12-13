@@ -1,0 +1,5 @@
+---
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<span class:list={['wordmark', className]}><span>curious</span><span class="wordmark-second">circuit</span><span class="wordmark-square" aria-hidden="true"></span></span>

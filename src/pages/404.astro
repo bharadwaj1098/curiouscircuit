@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../site';
+---
+<BaseLayout title="Page not found" noindex>
+  <section class="page-shell not-found">
+    <h1 class="display-heading">Page not found</h1>
+    <a class="text-link" href={sitePath('/research/')}>Back to writing <span aria-hidden="true">↗</span></a>
+  </section>
+</BaseLayout>

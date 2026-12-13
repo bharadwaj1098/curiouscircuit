@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Figure from '../../components/Figure.astro';
+import KindPill from '../../components/KindPill.astro';
+import { formatDate, getPosts, postPath, readingTime } from '../../lib/posts';
+import { site, sitePath } from '../../site';
+import 'katex/dist/katex.min.css';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[index - 1], older: posts[index + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const minutes = readingTime(post.body);
+const toc = headings.filter((heading) => heading.depth === 2);
+const showToc = minutes >= 5 && toc.length >= 3;
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: post.data.title, description: post.data.hook,
+  datePublished: post.data.date.toISOString(),
+  author: { '@type': 'Person', name: site.author },
+  url: new URL(postPath(post), site.url).href,
+  image: new URL(site.image, site.url).href,
+};
+---
+<BaseLayout title={post.data.title} description={post.data.hook} article date={post.data.date} noindex={post.data.draft}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <article class="post-page page-shell">
+    <header class="article-header">
+      <a class="article-back micro-label" href={sitePath('/research/')}>← All writing</a>
+      <div class="article-meta mono"><KindPill kind={post.data.kind} /><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span aria-hidden="true">/</span><span>{minutes} min read</span></div>
+      {post.data.draft && <p class="draft-banner mono">Draft preview · visible only in development</p>}
+      <h1 class="display-heading">{post.data.title}</h1>
+      <p class="article-hook">{post.data.hook}</p>
+      <div class="article-byline"><span>By {site.author}</span><ul class="tag-list" aria-label="Topics">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul></div>
+    </header>
+    <div class:list={['article-grid', { 'with-toc': showToc }]}>
+      {showToc && <aside class="toc-aside"><details class="toc" open><summary class="mono">In this note <span aria-hidden="true">↙</span></summary><nav aria-label="Table of contents"><ol>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
+      <div class="article-content">
+        <div class="prose"><Content components={{ Figure }} /></div>
+        {(older || newer) && (
+          <nav class="post-pagination" aria-label="More writing">
+            {older && <a href={postPath(older)} rel="prev"><span class="mono">← Previous entry</span><strong>{older.data.title}</strong></a>}
+            {newer && <a href={postPath(newer)} rel="next"><span class="mono">Next entry →</span><strong>{newer.data.title}</strong></a>}
+          </nav>
+        )}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import KindPill from './KindPill.astro';
+import { formatDate, postPath, type Post } from '../lib/posts';
+interface Props { post: Post; headingLevel?: 2 | 3 }
+const { post, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+<article class="post-list-item">
+  <Heading><a href={postPath(post)}>{post.data.title}</a></Heading>
+  <p class="post-hook">{post.data.hook}</p>
+  <div class="post-list-meta">
+    <KindPill kind={post.data.kind} />
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    {post.data.draft && <span class="draft-label mono">Draft preview</span>}
+  </div>
+</article>

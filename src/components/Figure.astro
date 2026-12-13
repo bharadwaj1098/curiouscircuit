@@ -1,0 +1,19 @@
+---
+import { sitePath } from '../site';
+
+type Props = {
+  number: number;
+  caption: string;
+  id?: string;
+} & ({ src: string; alt: string; width?: number; height?: number } | { src?: never; alt?: never; width?: never; height?: never });
+const { number, caption, id = `figure-${number}`, src, alt, width, height } = Astro.props;
+if (!Number.isInteger(number) || number < 1) throw new Error('Figure requires a positive integer number.');
+if (src && !alt) throw new Error('An image Figure requires descriptive alt text.');
+const imageSrc = src?.startsWith('/') && !src.startsWith('//') ? sitePath(src) : src;
+---
+<figure class="research-figure" id={id} aria-labelledby={`${id}-caption`}>
+  <div class="figure-content">
+    {imageSrc ? <img src={imageSrc} alt={alt} width={width} height={height} loading="lazy" decoding="async" /> : <slot />}
+  </div>
+  <figcaption id={`${id}-caption`}><span class="figure-number mono">Figure {number}.</span> {caption}</figcaption>
+</figure>

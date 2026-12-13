@@ -1,0 +1,11 @@
+---
+import AboutContent from '../components/AboutContent.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site';
+---
+<BaseLayout title="About">
+  <section class="page-shell" aria-labelledby="about-title">
+    <h1 class="display-heading" id="about-title">I’m {site.author}.</h1>
+    <AboutContent />
+  </section>
+</BaseLayout>

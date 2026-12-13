@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutContent from '../components/AboutContent.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { site } from '../site';
+---
+
+<BaseLayout>
+  <header class="brand-stage">
+    <h1 aria-label={site.name}><Wordmark class="wordmark-large" /></h1>
+    <p class="brand-tagline">Explore the curious mind.</p>
+  </header>
+
+  <section aria-labelledby="home-about-title">
+    <h2 class="section-title" id="home-about-title">I’m {site.author}.</h2>
+    <AboutContent brief />
+  </section>
+</BaseLayout>

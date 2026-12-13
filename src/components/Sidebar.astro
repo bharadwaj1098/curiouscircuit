@@ -1,0 +1,18 @@
+---
+import Wordmark from './Wordmark.astro';
+import { navigation, site, sitePath } from '../site';
+const pathname = Astro.url.pathname;
+const home = sitePath('/');
+const isActive = (href: string) => href === home ? pathname === home : pathname.startsWith(href);
+---
+<header class="site-sidebar">
+  <a class="brand-link" href={home} aria-label={`${site.name} home`}><Wordmark /></a>
+  <nav class="site-nav" aria-label="Main navigation">
+    {navigation.map((link) => (
+      <a
+        href={link.href}
+        aria-current={isActive(link.href) ? 'page' : undefined}
+      >{link.label}{link.href === sitePath('/rss.xml') && <span class="nav-arrow" aria-hidden="true">↗</span>}</a>
+    ))}
+  </nav>
+</header>
