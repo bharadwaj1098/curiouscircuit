@@ -12,7 +12,7 @@ export const site = {
   description: 'An open notebook by Sai Arrabelly.',
   language: 'en',
   image: sitePath('/og.png'),
-  email: 'bharadwaj.reddy98@gmal.com',
+  email: 'bharadwaj.reddy98@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bharadwaj1098/',
 } as const;
 
