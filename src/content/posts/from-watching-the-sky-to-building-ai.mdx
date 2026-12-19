@@ -1,0 +1,124 @@
+---
+title: "From Watching the Sky to Training Neural Networks"
+hook: "How do you find a planet no one knows to look for? Neptune, Mars, and a language model offer three ways to think about a prediction that misses."
+date: 2026-12-18
+kind: note
+tags: [Astronomy, Prediction, Neural Networks]
+draft: false
+---
+
+import { sitePath } from '../../site';
+
+Uranus kept turning up a little off from where astronomers expected it. In the 1840s, Urbain Le Verrier and John Couch Adams independently worked out that the gravity of another planet could explain the difference. Le Verrier calculated where to look. On September 23, 1846, Johann Galle went to the telescope in Berlin and found Neptune about a degree from that prediction. [\[1\]](#reference-1)[\[2\]](#reference-2)
+
+<Figure
+  number={1}
+  src="/figures/from-watching-the-sky-to-building-ai/neptune-star-chart.webp"
+  alt="Carl Bremiker’s star chart with handwritten marks for Neptune’s calculated and observed positions"
+  width={1200}
+  height={557}
+  caption="Carl Bremiker’s Hora XXI star chart, printed in 1845. Pencil marks show Neptune’s predicted and observed positions."
+/>
+
+Watching *Orb: On the Movements of the Earth* got me curious about astronomy, and what blew me away was how precisely people could predict where stars and planets would appear. [\[3\]](#reference-3)
+
+Our first mathematical problems were written across the sky, and as we grew in knowledge, power and resources, the intellectual boundaries of our reality expanded too. As we move further and further away from what we once defined as possible, one does wonder: when do you think man first took a look around and decided there was more to explore? More importantly, how did this ability to question, reason and build upon existing knowledge compound over generations to bring us where we are today?
+
+## Why does Mars appear to move backwards?
+
+<p>{"As Earth overtakes Mars around opposition, the planet appears to slow down, stop, and briefly move backwards against the background stars before resuming its usual eastward movement. Today, we understand this as an effect of relative motion. But centuries ago, Babylonian astronomers did not have this understanding. What they could do, however, was observe, record and identify recurring patterns. They could tell you when Mars would next appear to move backwards, even if they couldn't explain why it happened."}{" "}<a href="#reference-4">[4]</a></p>
+
+Opposition comes around roughly every 26 months. Think of how many nights of watching it took. [\[5\]](#reference-5)
+
+Ptolemy modelled Mars as moving on a small circle whose centre travelled around Earth on a larger one. Copernicus put Earth and Mars in orbit around the Sun. He still used circles and epicycles, but in his model the apparent reversal could come from Earth passing Mars. Follow the dotted line from Earth to Mars in the animation. Watch what an observer on Earth would see in each model. [\[6\]](#reference-6)
+
+<Figure number={2} caption="Simplified circular models of Mars’s apparent backwards motion. The lower plot shows where an observer on Earth would see Mars against the stars.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={sitePath('/figures/from-watching-the-sky-to-building-ai/mars-retrograde.webp')} />
+    <img
+      src={sitePath('/figures/from-watching-the-sky-to-building-ai/mars-retrograde.gif')}
+      alt="Ptolemy’s and Copernicus’s models show Mars’s sightline swinging backwards against the stars."
+      width="720"
+      height="526"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+If both models can explain why Mars appears to move backwards, what would tell us which one is better? I’d look for a prediction they disagree on, then go back to the sky and see what happens.
+
+## How do you find a planet you’ve lost?
+
+Newton’s laws put falling objects and orbiting planets under the same rules. To work out a particular orbit, you still needed observations. [\[7\]](#reference-7)
+
+<p>{"Ceres is a dwarf planet which is also the largest object in the asteroid belt between Mars and Jupiter. Discovered in 1801 by astronomer Giuseppe Piazzi, it was observed for several weeks before astronomers lost track of it as it moved out of view near the Sun. They needed to determine its orbit to predict where it would reappear. Gauss took on the problem. Using a relatively small number of observations and his mathematical techniques, he calculated Ceres's orbit and predicted where it would be found again. His calculations helped astronomers recover it in December 1801."}{" "}<a href="#reference-8">[8]</a><a href="#reference-9">[9]</a></p>
+
+### What Gauss added to least squares
+
+<p>{"The scientists and mathematicians of an earlier time worked with the observational tools available to them so they couldn't always record perfectly accurate measurements. They needed a systematic way to arrive at the most plausible answer using all the available observations. Legendre formally published the method of least squares in 1805. Rather than finding a solution that perfectly matched every observed value, the method sought one that minimised the sum of the squared differences between observed and predicted values."}{" "}<a href="#reference-10">[10]</a></p>
+
+Say you check two candidate orbits against two observations. The first misses by 2° on both. The second hits one exactly and misses the other by 3°. Squaring the misses gives the first orbit a score of 8 and the second a score of 9. Least squares picks the first. It makes every contribution nonnegative and gives larger misses more weight.
+
+In 1809, Gauss gave that rule a probabilistic explanation. Suppose your measurements have independent errors that follow the same bell-shaped distribution centred on zero. Under those assumptions, the orbit with the smallest sum of squared errors also gives the highest likelihood to the measurements you actually made. Today we’d call that maximum likelihood. [\[11\]](#reference-11)[\[12\]](#reference-12)
+
+In this simplified fit, the two observed positions are 10° and 20°. The first model predicts 10° and 23°. Shift both predictions by the same angle and score each try. As the total squared error settles, the fit is converging.
+
+<Figure number={3} caption="The sum of squared errors falls from 9.00 to 4.50. At the best fit, each predicted position is still 1.5° from its observation.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={sitePath('/figures/from-watching-the-sky-to-building-ai/orbit-convergence.webp')} />
+    <img
+      src={sitePath('/figures/from-watching-the-sky-to-building-ai/orbit-convergence.gif')}
+      alt="The observed positions are 10° and 20°. The predictions shift from 10° and 23° to 8.5° and 21.5°, lowering the total squared error from 9.00 to 4.50."
+      width="720"
+      height="536"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+</Figure>
+
+That’s the part I recognise in model training today. You decide how to score the misses and use that score to decide which changes improve the fit. A neural network predicting a number can still use the mean of its squared errors as its loss. A language model can use the probability it assigned to the next token. Both give you a number you can try to bring down. [\[13\]](#reference-13)[\[14\]](#reference-14)
+
+## How does a neural network learn from a wrong prediction?
+
+In 1958, Frank Rosenblatt described the perceptron, a model that could learn to classify examples. As researchers built networks with more layers, they faced a harder question. If you only see the error at the output, how do you know what to change deep inside the network? In 1986, David Rumelhart, Geoffrey Hinton, and Ronald Williams showed how backpropagation could train a network with multiple layers. Backpropagation computes how sensitive the loss is to each weight. The optimiser uses that information to update the weights. [\[15\]](#reference-15)[\[16\]](#reference-16)
+
+Take “The Moon orbits the Earth.” If you ask a language model to continue “The Moon orbits the,” giving “Earth” a 20% chance earns a higher loss than giving it an 80% chance. With the usual next-token loss, those probabilities work out to about 1.61 and 0.22. The score gives the optimiser something to improve. [\[17\]](#reference-17)[\[14\]](#reference-14)
+
+Did the model learn something useful, or did it just get better at that sentence? Try it on text it hasn’t seen during training. Can it answer when you ask what body the Moon revolves around? One example gives you a place to start. A set of fresh examples gives you a better idea of what carries over. I think of Galle going to the telescope. The work on paper gave him something he could go out and check.
+
+In 2017, the Transformer gave models a way to use attention to work out which parts of the text matter to each other. Modern models can write code or answer a question about a photograph. [\[18\]](#reference-18)[\[19\]](#reference-19)
+
+Today we fill data centres with machines that learn by getting predictions wrong. I keep thinking about someone in Babylon going out to check where Mars was one more time, and about Indian astronomers like Aryabhata working out how to predict where the planets would be. [\[20\]](#reference-20)
+
+That observer could leave behind something useful for someone they’d never meet. The next person could pick up those records and notice a pattern. Someone else could ask why it happened and go out and look again. What amazes me is that people have kept at it for so long. Every generation had a little more to work with because somebody before them took the trouble to write down what they saw.
+
+With Curious Circuit, I want to take a question I can’t shake, show how I tried to answer it, and write down what made me change my mind.
+
+*Thanks, [Vaishnavi](https://www.linkedin.com/in/vaishnavinandakumar/), for helping me with this piece.*
+
+## References
+
+<ol>
+  <li id="reference-1"><a href="https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet/">NASA’s account of Neptune’s discovery</a></li>
+  <li id="reference-2"><a href="https://commons.wikimedia.org/wiki/File:Bremiker_Hora_XXI.jpg">Carl Bremiker’s Hora XXI star chart, 1845</a></li>
+  <li id="reference-3"><a href="https://en.wikipedia.org/wiki/Orb:_On_the_Movements_of_the_Earth">Orb on Wikipedia</a></li>
+  <li id="reference-4"><a href="https://link.springer.com/article/10.1007/s00407-018-0216-0">A study of Babylonian planetary theory</a></li>
+  <li id="reference-5"><a href="https://science.nasa.gov/svs/2016-mars-opposition/">NASA on Mars opposition</a></li>
+  <li id="reference-6"><a href="https://www.cambridge.org/core/books/abs/cambridge-guide-to-the-solar-system/evolving-perspectives-a-historical-prologue/375FD47A7A6088F1FB33590866DE92DC">The Cambridge Guide to the Solar System</a></li>
+  <li id="reference-7"><a href="https://royalsociety.org/blog/2014/07/principia/">The Royal Society on Newton’s Principia</a></li>
+  <li id="reference-8"><a href="https://science.nasa.gov/dwarf-planets/ceres/facts/">NASA’s Ceres facts</a></li>
+  <li id="reference-9"><a href="https://www.nasa.gov/wp-content/uploads/2025/07/a-history-of-near-earth-object-research-sp-4235.pdf#page=29">NASA’s history of early asteroid research</a></li>
+  <li id="reference-10"><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication300v1.pdf#page=282">NIST’s history of least squares</a></li>
+  <li id="reference-11"><a href="https://link.springer.com/article/10.1007/s00407-022-00291-w">Gauss on least-squares and maximum-likelihood estimation</a></li>
+  <li id="reference-12"><a href="https://websites.umich.edu/yuekai/datasci415/posts/least-squares.html">University of Michigan on least squares and Gaussian likelihood</a></li>
+  <li id="reference-13"><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html">PyTorch’s mean squared error loss documentation</a></li>
+  <li id="reference-14"><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">How cross-entropy loss is calculated</a></li>
+  <li id="reference-15"><a href="https://doi.org/10.1037/h0042519">Rosenblatt’s perceptron paper</a></li>
+  <li id="reference-16"><a href="https://www.nature.com/articles/323533a0">The 1986 backpropagation paper</a></li>
+  <li id="reference-17"><a href="https://arxiv.org/abs/2005.14165">The GPT-3 paper</a></li>
+  <li id="reference-18"><a href="https://research.google/pubs/attention-is-all-you-need/">The Transformer paper</a></li>
+  <li id="reference-19"><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_1_report.pdf">The Gemini technical report</a></li>
+  <li id="reference-20"><a href="https://mathshistory.st-andrews.ac.uk/SH/aryabhata_sh.pdf#page=3">The University of St Andrews on Aryabhata’s astronomy</a></li>
+</ol>

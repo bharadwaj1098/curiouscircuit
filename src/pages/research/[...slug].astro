@@ -40,7 +40,7 @@ const structuredData = {
       {post.data.draft && <p class="draft-banner mono">Draft preview · visible only in development</p>}
       <h1 class="display-heading">{post.data.title}</h1>
       <p class="article-hook">{post.data.hook}</p>
-      <div class="article-byline"><span>By {site.author}</span><ul class="tag-list" aria-label="Topics">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul></div>
+      <div class="article-byline"><span>By <a href={site.linkedin} rel="author">{site.author}</a></span><ul class="tag-list" aria-label="Topics">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul></div>
     </header>
     <div class:list={['article-grid', { 'with-toc': showToc }]}>
       {showToc && <aside class="toc-aside"><details class="toc" open><summary class="mono">In this note <span aria-hidden="true">↙</span></summary><nav aria-label="Table of contents"><ol>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav></details></aside>}
